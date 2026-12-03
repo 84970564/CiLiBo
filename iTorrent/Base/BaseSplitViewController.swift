@@ -203,7 +203,7 @@ private extension BaseSplitViewController {
 
     struct EmptyView: View {
         var body: some View {
-            Image(.CiLiBoLogo)
+            Image(.ciLiBoLogo)
                 .foregroundStyle(Color.secondary)
                 .ignoresSafeArea()
         }
