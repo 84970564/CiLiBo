@@ -1,0 +1,63 @@
+# CiLiBo — unsigned build on Codemagic (free personal tier).
+#
+# Builds the app with code signing disabled and packages the .app as an
+# unsigned .ipa, so it can be sideloaded with AltStore / SideStore (which
+# re-sign it with your own Apple ID). No certificates, provisioning
+# profiles, or other signing secrets are needed.
+#
+# Setup: in Codemagic, Add application -> GitHub -> select the CiLiBo
+# repository -> project type "iOS App". Codemagic scans for this file
+# at the repository root; pick the "cilibo-unsigned" workflow and start
+# the build. The finished .ipa is in the build artifacts.
+#
+# First build is slow (libtorrent C++ compile); later builds reuse the
+# cache below. Free tier: 500 macOS minutes/month, 120 min/build limit.
+
+workflows:
+  cilibo-unsigned:
+    name: CiLiBo unsigned
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    cache:
+      cache_paths:
+        - $CM_BUILD_DIR/DerivedData
+        - $HOME/Library/Caches/org.swift.swiftpm
+        - Submodules/LibTorrent-Swift/libtorrent-build
+    scripts:
+      - name: Update submodules
+        script: |
+          git submodule update --init --recursive
+      - name: Install build tools
+        script: |
+          brew list boost >/dev/null 2>&1 || brew install boost
+          which cmake >/dev/null 2>&1 || brew install cmake
+      - name: Configure libtorrent
+        script: |
+          ./Submodules/LibTorrent-Swift/make.sh
+      - name: Build unsigned archive
+        script: |
+          xcodebuild \
+            -workspace iTorrent.xcworkspace \
+            -scheme "iTorrent" \
+            -archivePath $CM_BUILD_DIR/cilibo-unsigned.xcarchive \
+            -derivedDataPath $CM_BUILD_DIR/DerivedData \
+            -onlyUsePackageVersionsFromResolvedFile \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination generic/platform=iOS \
+            -skipMacroValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            archive
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH="$CM_BUILD_DIR/cilibo-unsigned.xcarchive/Products/Applications/iTorrent.app"
+          test -d "$APP_PATH" || { echo "iTorrent.app not found in archive"; ls -R "$CM_BUILD_DIR/cilibo-unsigned.xcarchive/Products"; exit 1; }
+          mkdir -p "$CM_BUILD_DIR/Payload"
+          cp -R "$APP_PATH" "$CM_BUILD_DIR/Payload/"
+          cd "$CM_BUILD_DIR"
+          zip -r CiLiBo-unsigned.ipa Payload
+    artifacts:
+      - CiLiBo-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log

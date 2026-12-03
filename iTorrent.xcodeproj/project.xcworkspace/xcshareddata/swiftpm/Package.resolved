@@ -1,0 +1,69 @@
+{
+  "originHash": "ec48e31204f46be199bb23143c375fa857e96bba77bc06621a48b459e17b4581",
+  "pins": [
+    {
+      "identity": "combinecocoa",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/XITRIX/CombineCocoa.git",
+      "state": {
+        "branch": "main",
+        "revision": "c1bd62b53589e053c56958beebb6d9aee1367d5d"
+      }
+    },
+    {
+      "identity": "marqueetext",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/joekndy/MarqueeText.git",
+      "state": {
+        "branch": "master",
+        "revision": "e18d514455563ad00581e0d825146c6f15b1c6c4"
+      }
+    },
+    {
+      "identity": "openssl",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/krzyzanowskim/OpenSSL.git",
+      "state": {
+        "revision": "bb0cbdf1e01c6a9fde4077f041abc766ea48bd7f",
+        "version": "3.1.5006"
+      }
+    },
+    {
+      "identity": "swift-issue-reporting",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/pointfreeco/swift-issue-reporting",
+      "state": {
+        "revision": "b23bb4493c439d3e05152bc167014235ba3d47fc",
+        "version": "2.1.2"
+      }
+    },
+    {
+      "identity": "swift-perception",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/pointfreeco/swift-perception.git",
+      "state": {
+        "revision": "597afd46249f4a71885b95d26b26cc5b893daf32",
+        "version": "2.0.12"
+      }
+    },
+    {
+      "identity": "swift-syntax",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-syntax",
+      "state": {
+        "revision": "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version": "604.0.0"
+      }
+    },
+    {
+      "identity": "swxmlhash",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/drmohundro/SWXMLHash.git",
+      "state": {
+        "revision": "a853604c9e9a83ad9954c7e3d2a565273982471f",
+        "version": "7.0.2"
+      }
+    }
+  ],
+  "version": 3
+}

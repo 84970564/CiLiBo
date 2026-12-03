@@ -1,0 +1,96 @@
+{
+  "originHash": "b5ab27f01c5f88005c631ca6fbe56170bfe5e50fc01dec2aef0c04c446b8128a",
+  "pins": [
+    {
+      "identity": "combinecocoa",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/XITRIX/CombineCocoa.git",
+      "state": {
+        "branch": "main",
+        "revision": "c1bd62b53589e053c56958beebb6d9aee1367d5d"
+      }
+    },
+    {
+      "identity": "marqueetext",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/joekndy/MarqueeText.git",
+      "state": {
+        "branch": "master",
+        "revision": "e18d514455563ad00581e0d825146c6f15b1c6c4"
+      }
+    },
+    {
+      "identity": "openssl",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/krzyzanowskim/OpenSSL.git",
+      "state": {
+        "revision": "e7d34385da795aaaeb2212e38c7401e5c333f792",
+        "version": "3.6.1"
+      }
+    },
+    {
+      "identity": "swift-custom-dump",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/pointfreeco/swift-custom-dump",
+      "state": {
+        "revision": "a8cd6c976f335ed361dcecddb0dc39ebda51bc3e",
+        "version": "1.6.1"
+      }
+    },
+    {
+      "identity": "swift-docc-plugin",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-docc-plugin",
+      "state": {
+        "revision": "647c708be89f834fa6a6d4945442793a77ddf5b6",
+        "version": "1.5.0"
+      }
+    },
+    {
+      "identity": "swift-docc-symbolkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-docc-symbolkit",
+      "state": {
+        "revision": "b45d1f2ed151d057b54504d653e0da5552844e34",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "identity": "swift-perception",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/pointfreeco/swift-perception.git",
+      "state": {
+        "revision": "25ac73741c3436605d61eceb5207e896973918e7",
+        "version": "2.0.10"
+      }
+    },
+    {
+      "identity": "swift-syntax",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-syntax",
+      "state": {
+        "revision": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+        "version": "603.0.2"
+      }
+    },
+    {
+      "identity": "swxmlhash",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/drmohundro/SWXMLHash.git",
+      "state": {
+        "revision": "a853604c9e9a83ad9954c7e3d2a565273982471f",
+        "version": "7.0.2"
+      }
+    },
+    {
+      "identity": "xctest-dynamic-overlay",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+      "state": {
+        "revision": "cb281f343fd953280336dcbd3822cdf47c182f5b",
+        "version": "1.10.0"
+      }
+    }
+  ],
+  "version": 3
+}
